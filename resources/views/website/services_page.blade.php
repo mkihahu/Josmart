@@ -44,7 +44,7 @@
                                 <h3 class="box-title">
                                     <a href="{{ url('service/details/'.$service->slug) }}">{{$service->name}}</a>
                                 </h3>
-                                <p class="service-box_text">{{Str::limit($service->short_description, 100)}}</p>
+                                <p class="service-box_text">{{Str::limit($service->short_description, 80)}}</p>
                                 <a class="th-btn style4" href="{{ url('service/details/'.$service->slug) }}">
                                     Read More <i class="fa-light fa-arrow-right-long"></i>
                                 </a>

@@ -1,7 +1,7 @@
 @extends('theme.frontend.master')
 
 @section('title')
-    Service Details
+    Service Details - {{$service->name}}
 @endsection
 @section('content')
     <div class="breadcumb-wrapper " data-bg-src="{{asset('frontend/assets/img/bg/breadcumb-bg.jpg')}}">
@@ -10,7 +10,7 @@
                 <h1 class="breadcumb-title">Service Details</h1>
                 <ul class="breadcumb-menu">
                     <li><a href="index.html">Home</a></li>
-                    <li>Service Details</li>
+                    <li>{{$service->name}}</li>
                 </ul>
             </div>
         </div>
@@ -29,32 +29,7 @@
                         <div class="page-content sv-content d-block">
                             <h2 class="box-title">{{$service->name}}</h2>
                             {!! $service->description !!}
-                            <h2 class="box-title">Why Choose The Service</h2>
-                            <div class="checklist sv-details-list mb-40">
-                                <ul>
-                                    <li>
-                                        <img class="icon" src="{{asset('frontend/assets/img/icon/price-check.svg')}}" alt=""> Visit most popular location of Maldives
-                                    </li>
-                                    <li>
-                                        <img class="icon" src="{{asset('frontend/assets/img/icon/price-check.svg')}}" alt=""> Buffet Breakfast for all traveler with good quality.
-                                    </li>
-                                    <li>
-                                        <img class="icon" src="{{asset('frontend/assets/img/icon/price-check.svg')}}" alt=""> Expert guide always guide you and give informations.
-                                    </li>
-                                    <li>
-                                        <img class="icon" src="{{asset('frontend/assets/img/icon/price-check.svg')}}" alt=""> Best Hotel for all also great food.
-                                    </li>
-                                    <li>
-                                        <img class="icon" src="{{asset('frontend/assets/img/icon/price-check.svg')}}" alt=""> Helping all traveler for Money Exchange.
-                                    </li>
-                                    <li>
-                                        <img class="icon" src="{{asset('frontend/assets/img/icon/price-check.svg')}}" alt=""> Buffet Breakfast for all traveler with good quality..
-                                    </li>
-                                    <li>
-                                        <img class="icon" src="{{asset('frontend/assets/img/icon/price-check.svg')}}" alt=""> Buffet Breakfast for all traveler with good quality.
-                                    </li>
-                                </ul>
-                            </div>
+
                             <div class="sv-gallery-wrapper">
                                 <div class="row gy-4">
                                     <div class="col-6">
