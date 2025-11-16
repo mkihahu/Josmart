@@ -30,7 +30,7 @@
                             <h2 class="box-title">{{$service->name}}</h2>
                             {!! $service->description !!}
 
-                            <div class="sv-gallery-wrapper">
+                            {{-- <div class="sv-gallery-wrapper">
                                 <div class="row gy-4">
                                     <div class="col-6">
                                         <div class="sv-sm-img">
@@ -43,7 +43,7 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </div> --}}
                         </div>
                     </div>
                 </div>
@@ -52,30 +52,12 @@
                         <div class="widget widget_categories  ">
                             <h3 class="widget_title">Categories</h3>
                             <ul>
-                                <li>
-                                    <a href="blog.html">IT Strategy & Planning</a>
+                                @foreach ($services as $category)
+                                    <li>
+                                    <a href="{{ url('service/details/'.$category->slug) }}">{{$category->name}}</a>
                                     <span><i class="fa-regular fa-arrow-up-right"></i></span>
                                 </li>
-                                <li>
-                                    <a href="blog.html">Web Developments</a>
-                                    <span><i class="fa-regular fa-arrow-up-right"></i></span>
-                                </li>
-                                <li>
-                                    <a href="blog.html">Cloud Consulting</a>
-                                    <span><i class="fa-regular fa-arrow-up-right"></i></span>
-                                </li>
-                                <li>
-                                    <a href="blog.html">Machine Learning</a>
-                                    <span><i class="fa-regular fa-arrow-up-right"></i></span>
-                                </li>
-                                <li>
-                                    <a href="blog.html">Database Security</a>
-                                    <span><i class="fa-regular fa-arrow-up-right"></i></span>
-                                </li>
-                                <li>
-                                    <a href="blog.html">IT Management</a>
-                                    <span><i class="fa-regular fa-arrow-up-right"></i></span>
-                                </li>
+                                @endforeach
                             </ul>
                         </div>
                         <div class="widget widget_download  ">
@@ -100,11 +82,14 @@
                             </div>
                         </div>
                         <div class="widget widget_banner  " data-bg-src="{{asset('frontend/assets/img/bg/widget_banner.jpg')}}">
+                            @php
+                                $settings = App\Models\Setting::find(1);
+                            @endphp
                             <div class="widget-banner position-relative text-center">
                                 <span class="icon"><i class="fa-solid fa-phone"></i></span>
                                 <span class="text">Need Help? Call Here</span>
-                                <a class="phone" href="tel:+25669872564">+256 6987 2564</a>
-                                <a href="contact.html" class="th-btn style6">Get A Quote <i class="fa-light fa-arrow-right-long"></i></a>
+                                <a class="phone" href="tel:{{$settings->support_phone}}">{{$settings->support_phone}}</a>
+                                <a href="{{ route('contact') }}" class="th-btn style6">Get A Quote <i class="fa-light fa-arrow-right-long"></i></a>
                             </div>
                         </div>
                     </aside>

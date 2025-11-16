@@ -38,16 +38,33 @@ class FaqsController extends Controller
 
     public function faqsEdit($id)
     {
-        // Logic to show form for editing an existing FAQ
+        $faq = FAQ::find($id);
+        return view('backend.faqs.edit', compact('faq'));
     }
 
     public function faqsUpdate(Request $request, $id)
     {
-        // Logic to update an existing FAQ
+        $faq = FAQ::find($id);
+        $faq->update([
+            'question' => $request->input('question'),
+            'answer' => $request->input('answer'),
+        ]);
+        $notification = array(
+                'message' => 'FAQ updated successfully.',
+                'alert-type' => 'success'
+            );
+        return redirect()->route('faqs.index')->with($notification);
     }
 
     public function faqsDestroy($id)
     {
-        // Logic to delete an existing FAQ
+        $faq = FAQ::find($id);
+        $faq->delete();
+
+        $notification = array(
+                'message' => 'FAQ deleted successfully.',
+                'alert-type' => 'success'
+            );
+        return redirect()->route('faqs.index')->with($notification);
     }
 }

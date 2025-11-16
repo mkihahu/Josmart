@@ -203,6 +203,20 @@
                 </li>
 
                 <li>
+                    <a href="{{ route('terms.edit') }}" class="tp-link">
+                        <i data-feather="at-sign"></i>
+                        <span> Terms </span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ route('privacy.edit') }}" class="tp-link">
+                        <i data-feather="at-sign"></i>
+                        <span> Privacy Policy </span>
+                    </a>
+                </li>
+
+                <li>
                     <a href="{{ route('contact.messages') }}" class="tp-link">
                         <i data-feather="at-sign"></i>
                         <span> Messages </span>

@@ -4,12 +4,15 @@
             <div class="row justify-content-center justify-content-xl-between align-items-center">
                 <div class="col-auto d-none d-md-block">
                     <div class="header-links">
+                        @php
+                            $settings = App\Models\Setting::find(1);
+                        @endphp
                         <ul>
                             <li class="d-none d-xl-inline-block"><i class="fa-sharp fa-regular  fa-location-dot"></i>
-                                <span>45 New Eskaton Road, Austria</span>
+                                <span>{{ $settings->address_line1 }} {{ $settings->city }}, {{ $settings->country }}.</span>
                             </li>
                             <li class="d-none d-xl-inline-block"><i class="fa-regular fa-clock"></i>
-                                <span>Sun to Friday: 8.00 am - 7.00 pm</span>
+                                <span>Mon to Saturday: 8.00 am - 7.00 pm</span>
                             </li>
                         </ul>
                     </div>
@@ -23,8 +26,8 @@
                                 @else
                                     <li class="d-none d-md-inline-block"><a href="{{ route('login') }}">Login</a></li>
                                 @endauth
-                                <li class="d-none d-md-inline-block"><a href="faq.html">FAQ</a></li>
-                                <li class="d-none d-md-inline-block"><a href="contact.html">Support</a></li>
+                                <li class="d-none d-md-inline-block"><a href="{{ route('faqs') }}">FAQ</a></li>
+                                <li class="d-none d-md-inline-block"><a href="{{ route('contact') }}">Support</a></li>
                             </ul>
                         </div>
                     </div>
@@ -40,7 +43,7 @@
                     <div class="col-auto">
                         <div class="header-logo">
                             <a href="index.html">
-                                <img src="{{asset('frontend/assets/img/logo.png')}}" alt="Atek">
+                                <img src="{{asset('frontend/assets/img/logo.png')}}" alt="Josmart">
                             </a>
                         </div>
                     </div>

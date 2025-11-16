@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Backend\FaqsController;
 use App\Http\Controllers\Backend\FeaturesController;
+use App\Http\Controllers\Backend\PoliciesController;
 use App\Http\Controllers\Backend\ReviewController;
 use App\Http\Controllers\Backend\ServiceController;
 use App\Http\Controllers\Backend\SliderController;
@@ -12,6 +13,7 @@ use App\Http\Controllers\IndexController;
 use App\Models\User;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\Backend\SettingsController;
+use App\Http\Controllers\Backend\TermsController;
 
 // Admin middleware routes
 Route::middleware(['auth', 'verified', 'role:admin'])->group(function () {
@@ -91,6 +93,14 @@ Route::middleware(['auth', 'verified', 'role:admin'])->group(function () {
             Route:: get('/contact/messages', 'contactMessages')->name('contact.messages');
             Route::delete('messages/{id}/delete', 'messagesDestroy')->name('messages.destroy');
         });
+        Route::controller(TermsController::class)->group(function () {
+            Route::get('terms/edit', 'termsEdit')->name('terms.edit');
+            Route::put('terms/update', 'termsUpdate')->name('terms.update');
+        });
+        Route::controller(PoliciesController::class)->group(function () {
+            Route::get('privacy/edit', 'privacyEdit')->name('privacy.edit');
+            Route::put('privacy/update', 'privacyUpdate')->name('privacy.update');
+        });
     });
 });
 
@@ -116,6 +126,9 @@ Route:: get('/services', [IndexController::class, 'services'])->name('services')
 Route::get('service/details/{slug}', [IndexController::class, 'serviceDetails']);
 Route:: get('/portfolio', [IndexController::class, 'portfolio'])->name('portfolio');
 Route:: get('/blog', [IndexController::class, 'blog'])->name('blog');
+Route:: get('/faqs', [IndexController::class, 'faqs'])->name('faqs');
+Route:: get('/terms-of-service', [IndexController::class, 'termsOfService'])->name('termsOfService');
+Route:: get('/privacy-policy', [IndexController::class, 'privacyPolicy'])->name('privacyPolicy');
 Route:: post('/admin/login', [AdminController::class, 'loginForm'])->name('admin.login');
 Route:: get('/verify', [AdminController::class, 'twoFaVerifyShow'])->name('2fa.verify.show');
 Route:: get('/resend', [AdminController::class, 'twoFaVerifyResend'])->name('2fa.verify.resend');

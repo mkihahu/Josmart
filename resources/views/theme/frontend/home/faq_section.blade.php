@@ -46,10 +46,12 @@
                         @endphp
                         @foreach($faqs as $faq)
                         <div class="accordion-card style4">
-                            <div class="accordion-header" id="collapse-item">
-                                <button class="accordion-button" type="button" aria-expanded="true">{{ $faq->question }} </button>
+                            <div class="accordion-header" id="collapse-item{{ $faq->question }}">
+                                <button class="accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#collapse{{ $faq->id }}" aria-expanded="false" aria-controls="collapse-1">
+                                    {{ $faq->question }} </button>
                             </div>
-                            <div id="collapse-1" class="accordion-collapse collapse show" aria-labelledby="collapse-item-1" data-bs-parent="#faqAccordion">
+                            <div id="collapse{{ $faq->id }}" class="accordion-collapse collapse" aria-labelledby="collapse-item-1" data-bs-parent="#faqAccordion">
                                 <div class="accordion-body">
                                     <p class="faq-text">{{ $faq->answer }}</p>
                                 </div>

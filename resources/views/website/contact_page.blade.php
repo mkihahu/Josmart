@@ -39,9 +39,8 @@
                             <div class="title-area contact-titlebox2 text-center">
                                 <span class="sub-title">Work With Us</span>
                                 <h3 class="sec-title">Contact Information</h3>
-                                <p class="sec-text">Thank you for your interest in Attach Web Agency. We're excited to hear
-                                    from
-                                    you and discuss...</p>
+                                <p class="sec-text">Thank you for your interest in {{ $settings->website_name }}.
+                                    We understand the importance of approaching each work integrally and believe in the power of simple.</p>
                             </div>
                         </div>
                         <div class="col-xl-3 col-lg-3">

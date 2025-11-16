@@ -26,8 +26,8 @@
                             <ul class="menu">
 
                                 <li><a href="{{ route('home') }}">Home</a></li>
-                                <li><a href="about.html">About us</a></li>
-                                <li><a href="service.html">Our Service</a></li>
+                                <li><a href="{{ route('about') }}">About us</a></li>
+                                <li><a href="{{ route('services') }}">Our Service</a></li>
                                 <li><a href="contact.html">Terms of Service</a></li>
                                 <li><a href="service.html">News & Media</a></li>
                             </ul>
@@ -37,14 +37,17 @@
                 <div class="col-md-6 col-xl-auto">
                     <div class="widget footer-widget">
                         <h3 class="widget_title">Get In Touch</h3>
+                        @php
+                            $settings = App\Models\Setting::find(1);
+                        @endphp
                         <div class="th-widget-contact">
                             <div class="info-box_text">
                                 <div class="icon">
                                     <img src="{{asset('frontend/assets/img/icon/phone.svg')}}" alt="img">
                                 </div>
                                 <div class="details">
-                                    <p><a href="tel:+01234567890" class="info-box_link">+01 234 567 890</a></p>
-                                    <p><a href="tel:+09876543210" class="info-box_link">+09 876 543 210</a></p>
+                                    <p><a href="tel:{{$settings->website_phone}}" class="info-box_link">{{$settings->website_phone}}</a></p>
+                                    <p><a href="tel:{{$settings->support_phone}}" class="info-box_link">{{$settings->support_phone}}</a></p>
                                 </div>
                             </div>
                             <div class="info-box_text">
@@ -52,14 +55,15 @@
                                     <img src="{{asset('frontend/assets/img/icon/envelope.svg')}}" alt="img">
                                 </div>
                                 <div class="details">
-                                    <p><a href="mailto:mailinfo00@atek.com" class="info-box_link">mailinfo00@atek.com</a></p>
-                                    <p><a href="mailto:support24@atek.com" class="info-box_link">support24@atek.com</a></p>
+                                    <p><a href="mailto:{{$settings->website_email}}" class="info-box_link">{{$settings->website_email}}</a></p>
+                                    <p><a href="mailto:{{$settings->support_email}}" class="info-box_link">{{$settings->support_email}}</a></p>
                                 </div>
                             </div>
                             <div class="info-box_text">
                                 <div class="icon"><img src="{{asset('frontend/assets/img/icon/location-dot.svg')}}" alt="img"></div>
                                 <div class="details">
-                                    <p><a href="https://maps.app.goo.gl/QyH2fFoJ9fii93mt7" target="_blank">789 Inner Lane, Holy park, California, USA</a></p>
+                                    <p><a href="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.1665643449264!2d37.06988898387795!3d-1.0356416326895903!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f4e859d03ef59%3A0x5876c07771b7e9ba!2sJohana%20Center!5e0!3m2!1sen!2ske!4v1763123335599!5m2!1sen!2ske"
+                                        target="_blank">{{ $settings->address_line1 }} {{ $settings->city }}, {{ $settings->country }}.</a></p>
                                 </div>
                             </div>
                         </div>
@@ -89,14 +93,14 @@
         <div class="container">
             <div class="row justify-content-between align-items-center">
                 <div class="col-md-6">
-                    <p class="copyright-text">&copy; <script>document.write(new Date().getFullYear())</script><a href="{{ route('home') }}"> Josmart Technologies</a>. All rights reserved.</p>
+                    <p class="copyright-text">&copy; <script>document.write(new Date().getFullYear())</script><a href="{{ route('home') }}"> {{ $settings->website_name }}</a>. All rights reserved.</p>
                 </div>
                 <div class="col-md-6 text-end d-none d-md-block">
                     <div class="footer-links">
                         <ul>
-                            <li><a href="about.html">Terms &amp; Conditions</a></li>
-                            <li><a href="about.html">Careers</a></li>
-                            <li><a href="about.html">Privacy Policy</a></li>
+                            <li><a href="{{ route('termsOfService') }}">Terms &amp; Conditions</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="{{ route('privacyPolicy') }}">Privacy Policy</a></li>
                         </ul>
                     </div>
                 </div>

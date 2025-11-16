@@ -6,6 +6,8 @@ use App\Models\Contact;
 use App\Models\Feature;
 use Illuminate\Http\Request;
 use App\Models\Service;
+use App\Models\ServiceCategory;
+use App\Models\Terms;
 use App\Rules\ReCaptcha;
 
 class IndexController extends Controller
@@ -85,7 +87,8 @@ class IndexController extends Controller
     public function serviceDetails($slug)
     {
         $service = Service::where('slug', $slug)->firstOrFail();
-        return view('website.service_details', compact('service'));
+        $services = Service::all();
+        return view('website.service_details', compact('service', 'services'));
     }
 
     public function portfolio()
@@ -98,9 +101,18 @@ class IndexController extends Controller
         return view('website.blog_page');
     }
 
+    public function faqs()
+    {
+        return view('website.faq_page');
+    }
 
+    public function termsOfService()
+    {
+        return view('website.terms_page');
+    }
 
-
-
-
+    public function privacyPolicy()
+    {
+        return view('website.privacy_page');
+    }
 }
